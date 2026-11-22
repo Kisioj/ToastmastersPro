@@ -77,6 +77,8 @@ export interface ContestSettings {
   /** wymiary docelowe w mm (rollup) */
   width_mm?: number;
   height_mm?: number;
+  /** minimalna rozdzielczość grafik rastrowych w skali 1:1 (rollup) */
+  min_dpi?: number;
 }
 
 export interface EntryRow {

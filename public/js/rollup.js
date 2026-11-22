@@ -175,17 +175,16 @@ function sizeChecks(wMM, hMM, checks, { knownPhysical = true } = {}) {
   return out;
 }
 
+const MIN_DPI = CFG?.settings?.min_dpi ?? 300;
 function dpiLevel(dpi) {
-  if (dpi >= 150) return 'ok';
-  if (dpi >= 100) return 'ok';
-  if (dpi >= 72) return 'warn';
+  if (dpi >= MIN_DPI) return 'ok';
+  if (dpi >= MIN_DPI * 0.67) return 'warn';
   return 'err';
 }
 function dpiText(dpi) {
-  if (dpi >= 150) return 'świetna jakość';
-  if (dpi >= 100) return 'wystarczy na rollup oglądany z 1-3 m';
-  if (dpi >= 72) return 'słabo, z bliska widać piksele';
-  return 'za mała rozdzielczość, wydruk będzie rozmazany';
+  if (dpi >= MIN_DPI) return `spełnia wymagane minimum ${MIN_DPI} DPI`;
+  if (dpi >= MIN_DPI * 0.67) return `poniżej wymaganych ${MIN_DPI} DPI, z bliska wydruk straci ostrość`;
+  return `za mała rozdzielczość (wymagane min. ${MIN_DPI} DPI), wydruk będzie rozmazany`;
 }
 
 // ——— PDF ———
@@ -265,7 +264,7 @@ async function analyzePdf(file, checks) {
       const big = relevant.filter((im) => im.area >= 0.15);
       const worstBig = big[0];
       const worst = relevant[0];
-      const lvl = worstBig ? dpiLevel(worstBig.dpi) : worst.dpi < 100 ? 'warn' : 'ok';
+      const lvl = worstBig ? dpiLevel(worstBig.dpi) : worst.dpi < MIN_DPI ? 'warn' : 'ok';
       checks.push({
         level: lvl,
         title: `Grafiki rastrowe: ${relevant.length}, najniższa rozdzielczość ${Math.round(worst.dpi)} DPI`,
@@ -438,7 +437,7 @@ async function analyzeRaster(file, checks) {
   checks.push({
     level: dpiLevel(dpi),
     title: `Rozdzielczość na rollupie: ${Math.round(dpi)} DPI`,
-    detail: `${dpiText(dpi)}. Minimum to ok. ${Math.round((W / 25.4) * 100)} × ${Math.round((H / 25.4) * 100)} px (100 DPI), zalecane ${Math.round((W / 25.4) * 150)} × ${Math.round((H / 25.4) * 150)} px (150 DPI). Najlepiej wyślij PDF z grafiką wektorową.`,
+    detail: `${dpiText(dpi)}. Minimum to ${Math.round((W / 25.4) * MIN_DPI)} × ${Math.round((H / 25.4) * MIN_DPI)} px (${MIN_DPI} DPI). Najlepiej wyślij PDF z grafiką wektorową.`,
   });
   if (file.type === 'image/jpeg') {
     const info = await jpegInfo(file);

@@ -517,8 +517,8 @@ const RollupSubmit = ({
               WebP.
             </li>
             <li>
-              Zdjęcia i grafiki rastrowe: min. <strong>100 DPI</strong> w skali 1:1 (zalecane 150 DPI), czyli np. JPG co najmniej{' '}
-              {Math.round((s.width_mm / 25.4) * 100)} × {Math.round((s.height_mm / 25.4) * 100)} px.
+              Zdjęcia i grafiki rastrowe: min. <strong>{s.min_dpi} DPI</strong> w skali 1:1, czyli np. JPG co najmniej{' '}
+              {Math.round((s.width_mm / 25.4) * s.min_dpi)} × {Math.round((s.height_mm / 25.4) * s.min_dpi)} px.
             </li>
             <li>Dolne ~10 cm chowa się w kasecie stojaka, więc nie umieszczaj tam ważnych treści. Zostaw ~3 cm marginesu po bokach.</li>
             <li>
