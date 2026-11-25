@@ -79,6 +79,8 @@ export interface ContestSettings {
   height_mm?: number;
   /** minimalna rozdzielczość grafik rastrowych w skali 1:1 (rollup) */
   min_dpi?: number;
+  /** rozdzielczość rasteryzacji, gdy projekt ma przejścia tonalne (gradienty, przenikania) */
+  tonal_dpi?: number;
 }
 
 export interface EntryRow {

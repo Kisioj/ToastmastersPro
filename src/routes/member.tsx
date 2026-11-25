@@ -520,7 +520,13 @@ const RollupSubmit = ({
               Zdjęcia i grafiki rastrowe: min. <strong>{s.min_dpi} DPI</strong> w skali 1:1, czyli np. JPG co najmniej{' '}
               {Math.round((s.width_mm / 25.4) * s.min_dpi)} × {Math.round((s.height_mm / 25.4) * s.min_dpi)} px.
             </li>
-            <li>Dolne ~10 cm chowa się w kasecie stojaka, więc nie umieszczaj tam ważnych treści. Zostaw ~3 cm marginesu po bokach.</li>
+            <li>
+              Przejścia tonalne (gradienty, zanikanie zdjęcia w tło, miękkie cienie): drukarnia prosi wtedy o rasteryzację całego projektu do{' '}
+              <strong>{s.tonal_dpi} DPI</strong>. PDF/SVG da się zrasteryzować przed drukiem, ale JPG/PNG musi mieć wtedy co najmniej{' '}
+              {Math.round((s.width_mm / 25.4) * s.tonal_dpi)} × {Math.round((s.height_mm / 25.4) * s.tonal_dpi)} px, więc przy gradientach
+              najlepiej wyślij PDF.
+            </li>
+            <li>Dolne ~10 cm chowa się w kasecie stojaka: przedłuż tam tło, ale nie umieszczaj ważnych treści. Zostaw ~3 cm marginesu po bokach.</li>
             <li>
               Zgodność z <a href="https://content.toastmasters.org/image/upload/02330-001-0001-brand-manual.pdf">Brand Manualem Toastmasters</a>:
               oficjalne logo bez zmian, kolory Loyal Blue #004165 i True Maroon #772432 (akcenty: Cool Gray #A9B2B1, Happy Yellow #F2DF74), czcionki

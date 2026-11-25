@@ -15,12 +15,13 @@ i konkurs na projekt rollupu z automatycznym sprawdzaniem plików. Działa w ca�
   + ankieta „który sposób najlepszy?”, a w panelu admina tabela porównania zwycięzców wg metod).
   Głos w każdym sposobie można zmienić albo wycofać („Wycofaj głos”) do końca głosowania.
   Admin i opiekun widzą „Kto już zagłosował” (imiona, sposoby, godzina; bez treści głosów) i kto jeszcze nie.
-- **Konkurs na rollup 85 × 200 cm.** Przeglądarka analizuje plik (PDF/SVG/JPG/PNG/WebP): proporcje,
-  skalę (1:1, 1:2, 1:5, 1:10), efektywne DPI każdej grafiki rastrowej w PDF, osadzenie czcionek,
+- **Konkurs na rollup 85 × 210 cm** (dolne ~10 cm w kasecie). Przeglądarka analizuje plik (PDF/SVG/JPG/PNG/WebP): proporcje,
+  skalę (1:1, 1:2, 1:5, 1:10), efektywne DPI każdej grafiki rastrowej w PDF (min. 150 DPI), przejścia tonalne
+  (gradienty i maski w PDF/SVG, heurystyka na pikselach; wtedy drukarnia chce rasteryzacji do 300 DPI), osadzenie czcionek,
   zgodność czcionek i udział kolorów marki (Loyal Blue, True Maroon, Cool Gray, Happy Yellow).
   Następnie AI ocenia zgodność z [Brand Manualem Toastmasters](https://content.toastmasters.org/image/upload/02330-001-0001-brand-manual.pdf)
   (logo, kolory, typografia, tagline, zdjęcia, czytelność z 3 m, układ na rollupie).
-  Pliki do 95 MB są wysyłane w kawałkach po 20 MB.
+  Pliki do 150 MB są wysyłane w kawałkach po 20 MB.
 - Panel admina: członkowie (zaproszenia, role, dezaktywacja, „Ostatnio online” zapisywane najwyżej co 5 min), konkursy (etapy, sposoby głosowania,
   widoczność wyników), propozycje, zgłoszenia, wyniki, zerowanie głosów.
 - **Rankingi** (np. „kto przyprowadzi najwięcej gości”): zasady, okres i tabela dla wszystkich; zarządzający

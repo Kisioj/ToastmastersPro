@@ -877,7 +877,7 @@ const ContestForm = ({ contest, action }: { contest: Partial<Contest> & { method
         </label>
         <label for="max_mb">
           Maks. MB na plik
-          <input type="number" id="max_mb" name="max_mb" min={1} max={95} value={s.max_mb} />
+          <input type="number" id="max_mb" name="max_mb" min={1} max={ROLLUP_DEFAULTS.max_mb} value={s.max_mb} />
         </label>
         <label for="period_start">
           Okres od <span class="hint">opcjonalnie</span>
@@ -921,7 +921,7 @@ function readContestForm(f: Record<string, string | File | (string | File)[]>) {
     settings: JSON.stringify({
       points_budget: int('points_budget', 10, 3, 100),
       max_entries: int('max_entries', 3, 1, 20),
-      max_mb: int('max_mb', 95, 1, 95),
+      max_mb: int('max_mb', ROLLUP_DEFAULTS.max_mb, 1, ROLLUP_DEFAULTS.max_mb),
       ...(/^\d{4}-\d{2}-\d{2}$/.test(one('period_start')) ? { period_start: one('period_start') } : {}),
       ...(/^\d{4}-\d{2}-\d{2}$/.test(one('period_end')) ? { period_end: one('period_end') } : {}),
     }),
