@@ -127,6 +127,8 @@ member.get('/konkursy/:slug', async (c) => {
   const isBoard = contest.kind === 'leaderboard';
   const showVoting = !isBoard && (contest.phase === 'voting' || (contest.phase === 'draft' && manager));
   const isRollup = contest.kind === 'rollup';
+  // szkic rollupu widzą tylko admin i opiekunowie, i mogą w nim testować wysyłanie
+  const rollupOpen = isRollup && (contest.phase === 'submissions' || (contest.phase === 'draft' && manager));
 
   const mySubs =
     isRollup
@@ -175,7 +177,7 @@ member.get('/konkursy/:slug', async (c) => {
 
   const scripts = ['/js/app.js'];
   if (!isBoard && (showVoting || contest.phase === 'closed')) scripts.push('/js/vote.js');
-  if (isRollup && contest.phase === 'submissions') scripts.push('/js/rollup.js');
+  if (rollupOpen) scripts.push('/js/rollup.js');
 
   return c.html(
     <Layout title={contest.title} user={user} flash={takeFlash(c)} scripts={scripts} nav="home">
@@ -193,7 +195,7 @@ member.get('/konkursy/:slug', async (c) => {
 
       {isBoard && <Leaderboard contest={contest} rows={board} me={user.id} manager={manager} visits={visits} hosts={hosts} />}
 
-      {isRollup && contest.phase === 'submissions' && <RollupSubmit contest={contest} user={user} mySubs={mySubs} reviews={reviews} aiOn={aiProvider(c.env) !== null} storeOn={getStore(c.env) !== null} />}
+      {rollupOpen && <RollupSubmit contest={contest} user={user} mySubs={mySubs} reviews={reviews} aiOn={aiProvider(c.env) !== null} storeOn={getStore(c.env) !== null} />}
 
       {manager && isRollup && (
         <section class="section tight">
