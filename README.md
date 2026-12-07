@@ -21,7 +21,7 @@ i konkurs na projekt rollupu z automatycznym sprawdzaniem plików. Działa w ca�
   zgodność czcionek i udział kolorów marki (Loyal Blue, True Maroon, Cool Gray, Happy Yellow).
   Następnie AI ocenia zgodność z [Brand Manualem Toastmasters](https://content.toastmasters.org/image/upload/02330-001-0001-brand-manual.pdf)
   (logo, kolory, typografia, tagline, zdjęcia, czytelność z 3 m, układ na rollupie).
-  Pliki do 150 MB są wysyłane w kawałkach po 20 MB.
+  Pliki do 200 MB są wysyłane w kawałkach po 20 MB.
 - Panel admina: członkowie (zaproszenia, role, dezaktywacja, „Ostatnio online” zapisywane najwyżej co 5 min), konkursy (etapy, sposoby głosowania,
   widoczność wyników), propozycje, zgłoszenia, wyniki, zerowanie głosów.
 - **Rankingi** (np. „kto przyprowadzi najwięcej gości”): zasady, okres i tabela dla wszystkich; zarządzający

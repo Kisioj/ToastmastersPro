@@ -15,7 +15,7 @@ export const RESULTS_MODES = {
   closed: 'Członkowie widzą wyniki po zakończeniu',
 } as const;
 
-export const ROLLUP_DEFAULTS = { width_mm: 850, height_mm: 2100, max_mb: 150, max_entries: 3, min_dpi: 150, tonal_dpi: 300 };
+export const ROLLUP_DEFAULTS = { width_mm: 850, height_mm: 2100, max_mb: 200, max_entries: 3, min_dpi: 150, tonal_dpi: 300 };
 
 export function toContest(row: ContestRow): Contest {
   return { ...row, methods: parseMethods(row.methods), settings: safeJson(row.settings, {}) };
